@@ -4,7 +4,7 @@ use ieee.numeric_std.all;
 
 entity Control_Bus_in is
     generic(
-        Register_kernel_size : integer := 27;
+        Register_kernel_size : integer := 9;
         matriz_size          : integer := 128
     );
     port(
@@ -35,10 +35,10 @@ architecture Behavioral of Control_Bus_in is
 --     Bus_valid_Size <= "100" -- Tamaño de imagen 128x128
 --     else           <= "100" -- Tamaño de imagen 128x128 (Valor invalido)
 
---     kernel <= "00" -- kernel 2x2
---     kernel <= "01" -- kernel 3x3
---     kernel <= "10" -- kernel 4x4
---     kernel <= "11" -- kernel 5x5
+--     kernel <= "00" -- kernel 1x1
+--     kernel <= "01" -- kernel 2x2
+--     kernel <= "10" -- kernel 3x3
+--     kernel <= "11" -- kernel 1x1 (Valor invalido) 
 
 --     Padding <= "00" -- Padding de 0
 --     Padding <= "01" -- Padding de 1
@@ -51,8 +51,8 @@ begin
                     32 when Bus_valid_Size = "010" else 64 when Bus_valid_Size = "011" else
                     128 when Bus_valid_Size = "100" else 0;
                    
-    kernel_size  <= 2 when kernel = "00" else 3 when kernel = "01" else
-                    4 when kernel = "10" else 5 when kernel = "11";
+    kernel_size  <= 1 when kernel = "00" else 2 when kernel = "01" else
+                    3 when kernel = "10" else 1;
                                        
     padding_size <= 0 when Padding = "00" else 1 when Padding = "01" else
                     2 when Padding = "10" else 0;
@@ -80,7 +80,8 @@ begin
                             SEL  <= '1';
                             Est  <= E3;
                         end if;   
-                            
+                
+                -- Se llena el kernel             
                     when E2 =>
                         if AW_A = '1' then
                             rst_RPS <= '0';
@@ -139,7 +140,8 @@ begin
                         SEL     <= '0';
                         CW_A    <= '0';
                         Est     <= E1;
-                                                         
+                    
+                    -- Se llena la matriz por el Padding 0                                     
                     when E8 =>                             
                         if AW_A = '1' then
                             CAP     <= '1';
@@ -161,7 +163,7 @@ begin
                         Est   <= E11;
                                  
                     when E11 =>
-                        if x = matriz_size + 5 then
+                        if x = matriz_size + 3 then
                             rst_RPS <= '1';
                             EN_1M   <= '0';
                             x       <= 0;
@@ -187,7 +189,7 @@ begin
                         
                     when E14 =>
                         y <= 0;
-                        if 5 - kernel_size - y = 0 then
+                        if 3 - kernel_size - y = 0 then
                             y       <= 0;
                             rst_RPS <= '1';
                             rst_VD  <= '1';
@@ -207,7 +209,7 @@ begin
                         Est <= E16;
                         
                     when E16 =>
-                        if x = matriz_size + 5 then
+                        if x = matriz_size + 3 then
                             EN_1M <= '0';
                             x     <= 0;
                             y     <= y + 1;
@@ -218,7 +220,7 @@ begin
                         end if;
                         
                     when E17 =>
-                        if 5 - kernel_size - y = 0 then
+                        if 3 - kernel_size - y = 0 then
                             y       <= 0;
                             rst_RPS <= '1';
                             rst_VD  <= '1';
@@ -232,7 +234,8 @@ begin
                             EN_1M  <= '1';
                             Est    <= E15;
                         end if;
-                        
+               
+               -- Se llena la matriz con Padding de 1 o 2         
                     when E18 =>
                         x   <= x + 1;
                         Est <= E19;

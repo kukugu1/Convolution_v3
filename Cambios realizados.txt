@@ -1,4 +1,1 @@
-- Cambios en Control_Bus_out para los tiempos del estado tres.
-- Se incluyó en el repositorio un archivo .py que es capaz de hacer las sumas y multiplicaciones que debe hacer la arquitectura del adder_tree para probar operaciones.
-
-00000000000000000000000101011101 
+- Se adaptó la arquitectura del Control_Bus_in para funcionar con kernel´s de 1x1, 2x2 y 3x3.

@@ -25,3 +25,6 @@ git restore nombre-del-archivo
 
 Descartar todos los cambios locales:
 git restore .
+
+Comando para descargar (clonar) un repositorio en línea de GitHub:
+git clone https://github.com/USUARIO/NOMBRE_DEL_REPOSITORIO.git
