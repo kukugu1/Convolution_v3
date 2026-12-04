@@ -4,10 +4,11 @@ use work.constantes_pkg.all;
 
 entity Registro_paralelo_serie is
     generic(
-        Data_length : integer := 128;
-        Pad_words   : integer := 2;
-        kernel_plus : integer := 2;        
-        Pad_value   : std_logic := '0' 
+        Data_length    : integer   := 128;
+        reset_polarity : std_logic := '1';
+        Pad_words      : integer   := 2;
+        kernel_plus    : integer   := 2;
+        Pad_value      : std_logic := '0' 
     );
     Port (
         clk, enable, rst : in std_logic;
@@ -25,12 +26,12 @@ architecture Behavioral of Registro_paralelo_serie is
     
 begin
 
-    CorrimientoDeSalida : process(clk)
+    CorrimientoDeSalida : process(rst, clk)
     begin
-        if falling_edge(clk) then
-            if (rst = '1') then
-                Registro_corrimiento <= (others => Pad_value);
-            elsif (load = '1') then
+        if rst = reset_polarity then
+            Registro_corrimiento <= (others => Pad_value);
+        elsif rising_edge(clk) then
+            if (load = '1') then
                 Registro_corrimiento <= ZERO_PAD_ini & Data_in & ZERO_PAD_fin;
             elsif (enable = '1') then
                 Registro_corrimiento <= Registro_corrimiento(TOTAL_BITS-9 downto 0) & "00000000";

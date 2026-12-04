@@ -4,12 +4,13 @@ use ieee.numeric_std.all;
 
 entity Control_Bus_in is
     generic(
-        Register_kernel_size : integer := 9;
-        matriz_size          : integer := 128
+        Register_kernel_size : integer   := 9;
+        reset_polarity       : std_logic := '1';
+        matriz_size          : integer   := 128
     );
     port(
-        clk, selector, AW_A : in std_logic;
-        Not_WAIT            : in std_logic;
+        clk, rst, selector  : in std_logic;
+        AW_A, Not_WAIT      : in std_logic;
         Bus_valid_Size      : in std_logic_vector(2 downto 0);
         kernel, Padding     : in std_logic_vector(1 downto 0);
         rst_RPS, rst_VD     : out std_logic;
@@ -57,14 +58,23 @@ begin
     padding_size <= 0 when Padding = "00" else 1 when Padding = "01" else
                     2 when Padding = "10" else 0;
                    
-    process(clk)
+    process(rst, clk)
     begin
-        if rising_edge(clk) then
+        if rst = reset_polarity then
+            rst_RPS <= '1';
+            rst_VD  <= '1';
+            CAP     <= '0';
+            EN_1K   <= '0';                    
+            EN_1M   <= '0';
+            SEL     <= '0';
+            CW_A    <= '0';
+            Est     <= ini;
+        elsif rising_edge(clk) then
             if Not_WAIT = '1' then
-                case Est is
+                case Est is 
                     when ini =>
                         rst_RPS <= '1';
-                        rst_VD  <= '0';
+                        rst_VD  <= '1';
                         CAP     <= '0';
                         EN_1K   <= '0';                    
                         EN_1M   <= '0';
@@ -74,11 +84,12 @@ begin
                                         
                     when E1 =>
                         if selector = '0' then
-                            CW_A <= '1';
-                            Est  <= E2;
+                            CW_A   <= '1';
+                            Est    <= E2;
                         else
-                            SEL  <= '1';
-                            Est  <= E3;
+                            SEL    <= '1';
+                            rst_VD <= '0';
+                            Est    <= E3;
                         end if;   
                 
                 -- Se llena el kernel             
@@ -121,7 +132,7 @@ begin
                         Est   <= E6;
                         
                     when E6 =>
-                        if x = Register_kernel_size then
+                        if x = Register_kernel_size + 1 then
                             rst_RPS <= '1';
                             x       <= 0;
                             EN_1K   <= '0';
@@ -132,8 +143,8 @@ begin
                         end if;
                         
                     when E7 =>
-                        y       <= 0;
                         rst_RPS <= '1';
+                        rst_VD  <= '1';
                         CAP     <= '0';
                         EN_1K   <= '0';                    
                         EN_1M   <= '0';

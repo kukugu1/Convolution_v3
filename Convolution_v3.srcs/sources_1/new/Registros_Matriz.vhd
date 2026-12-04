@@ -4,9 +4,10 @@ use work.constantes_pkg.all;
 
 entity Registros_Matriz is
     generic(
-        Data_length    : integer := 8;    
-        Matriz_size    : natural := 134;   
-        KERNEL_SIZE    : natural := 3
+        Data_length    : integer   := 8;
+        reset_polarity : std_logic := '1';    
+        Matriz_size    : natural   := 132;   
+        KERNEL_SIZE    : natural   := 3
     );
     Port ( 
         clk      : in std_logic;    
@@ -26,8 +27,9 @@ begin
 
     RegistrosFFD : entity work.Registros_Matriz_FFD -- FDRE
     generic map(
-        ROW_LENGTH => KERNEL_SIZE,
-        NUM_ROWS   => KERNEL_SIZE
+        reset_polarity => reset_polarity,
+        ROW_LENGTH     => KERNEL_SIZE,
+        NUM_ROWS       => KERNEL_SIZE
     )        
     port map(
         clk        => clk,

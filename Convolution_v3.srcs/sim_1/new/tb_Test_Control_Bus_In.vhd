@@ -10,10 +10,13 @@ architecture behavior of tb_Test_Control_Bus_In is
 
     -- Parámetros (Generics) mapeados a constantes para dimensionar señales
     constant C_Data_length : integer := 128;
+    constant reset_polarity: std_logic := '1';
+    constant Pad_value     : std_logic := '0';
 
     -- Señales de entrada (Inicializadas en 0)
     signal Data_in        : std_logic_vector((C_Data_length*Bits)-1 downto 0) := (others => '0');
     signal clk            : std_logic := '0';
+    signal rst            : std_logic := '0';
     signal selector       : std_logic := '0';
     signal AW_A           : std_logic := '0';
     signal Bus_valid_Size : std_logic_vector(2 downto 0) := (others => '0');
@@ -33,12 +36,15 @@ begin
     -- Instanciación del Unit Under Test (UUT)
     uut: entity work.Test_Control_Bus_In 
     generic map (
-        Data_length => C_Data_length
+        Data_length    => C_Data_length,
+        reset_polarity => reset_polarity,
+        Pad_value      => Pad_value
     )
     port map (
         clk            => clk,    
         Data_in        => Data_in,
         selector       => selector,
+        rst            => rst,
         AW_A           => AW_A,
         Bus_valid_Size => Bus_valid_Size,
         kernel         => kernel,
@@ -79,7 +85,7 @@ begin
         selector <= '1';
         
         -- 1era fila matriz (comportamiento inicial)
-        wait for 34*clk_period;
+        wait for 14*clk_period;
         AW_A     <= '1';
         
         wait for 2*clk_period;

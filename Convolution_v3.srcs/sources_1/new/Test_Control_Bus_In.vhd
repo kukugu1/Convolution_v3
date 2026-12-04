@@ -4,11 +4,13 @@ use work.constantes_pkg.all;
 
 entity Test_Control_Bus_In is
     generic(
-        Data_length : integer := 128
+        Data_length    : integer   := 128;
+        reset_polarity : std_logic := '1';
+        Pad_value      : std_logic := '0'
     );
     Port( 
         Data_in  : in std_logic_vector((Data_length*Bits)-1 downto 0); --1024 datos para 128 registros de 8 bits
-        clk, selector, AW_A         : in std_logic;
+        clk, rst, selector, AW_A    : in std_logic;
         Bus_valid_Size              : in std_logic_vector(2 downto 0);
         kernel, Padding             : in std_logic_vector(1 downto 0);
         rst_RPS_0, CAP_RPS_0, SEL_0 : out std_logic;
@@ -21,7 +23,6 @@ end Test_Control_Bus_In;
 architecture Behavioral of Test_Control_Bus_In is
 signal EN_1, EN_1M, EN_1K, rst_VD : std_logic;
 signal rst_RPS, CAP_RPS, SEL      : std_logic;
-signal clk_EN_1M, clk_EN_1K       : std_logic;
 signal Data_out_RPS               : std_logic_vector(7 downto 0) := x"00";
 signal kernel_in, matriz_in       : std_logic_vector(7 downto 0) := x"00";
 
@@ -29,18 +30,18 @@ begin
     rst_RPS_0 <= rst_RPS;
     CAP_RPS_0 <= CAP_RPS;
     SEL_0     <= SEL;
-    clk_EN_1M <= clk and EN_1M;
-    clk_EN_1K <= clk and EN_1K;
     EN_1      <= EN_1M OR EN_1K;
     
     CBI : entity work.Control_Bus_in
     generic map(
         Register_kernel_size => 9,
+        reset_polarity       => reset_polarity,
         matriz_size          => 128
     )
     port map(
         clk            => clk,
         selector       => selector,
+        rst            => rst,
         AW_A           => AW_A,
         Not_WAIT       => '1',
         Bus_valid_Size => Bus_valid_Size,
@@ -57,18 +58,19 @@ begin
     
     Parallel_Serial_Register : entity work.Registro_paralelo_serie
     generic map(
-        Data_length => Data_length,
-        Pad_words   => 2,
-        kernel_plus => 2,
-        Pad_value   => '0'
+        Data_length    => Data_length,
+        reset_polarity => reset_polarity,
+        Pad_words      => 2,
+        kernel_plus    => 0,
+        Pad_value      => Pad_value
     )
     port map(
-        clk      => clk,
-        enable   => EN_1,
-        load     => CAP_RPS,
-        rst      => rst_RPS,
-        Data_in  => Data_in,
-        Data_out => Data_out_RPS
+        clk            => clk,
+        enable         => EN_1,
+        load           => CAP_RPS,
+        rst            => rst_RPS OR rst,
+        Data_in        => Data_in,
+        Data_out       => Data_out_RPS
     );
     
     Demux1 : entity work.Demux
@@ -84,27 +86,29 @@ begin
 
     Kernel_Registers : entity work.Registros_kernel
     generic map(
-        Data_length => 8,
-        NUM_REGS    => 9
+        Data_length    => 8,
+        reset_polarity => reset_polarity,
+        NUM_REGS       => 9
     )    
     port map(
-        clk      => clk_EN_1K,    
-        rst      => '0',
-        enable   => '1',
-        Data_in  => kernel_in,
-        Data_out => Data_out_k
+        clk            => clk,    
+        rst            => rst,
+        enable         => EN_1K,
+        Data_in        => kernel_in,
+        Data_out       => Data_out_k
     );
     
     Matrix_Registers : entity work.Registros_Matriz
     generic map(
         Data_length    => 8,
-        Matriz_size    => 134,
+        reset_polarity => reset_polarity,
+        Matriz_size    => 132,
         KERNEL_SIZE    => 3
     )
     port map(
-        clk      => clk_EN_1M,
-        rst      => '0',
-        enable   => '1',
+        clk      => clk,
+        rst      => rst,
+        enable   => EN_1M,
         Data_in  => matriz_in,
         Data_out => Data_out_m
     );

@@ -4,8 +4,9 @@ use work.constantes_pkg.all;
 
 entity Registros_Matriz_FFD is -- FDRE
     generic(
-        ROW_LENGTH : integer := 3;   -- registros por fila (y también número de elementos de Data_in)
-        NUM_ROWS   : integer := 3    -- número de filas de la matriz
+        reset_polarity : std_logic := '1';
+        ROW_LENGTH     : integer   := 3;   -- registros por fila (y también número de elementos de Data_in)
+        NUM_ROWS       : integer   := 3    -- número de filas de la matriz
     );
     port(
         clk      : in  std_logic;
@@ -20,14 +21,14 @@ architecture Behavioral of Registros_Matriz_FFD is
     signal Registros : Data_array(0 to (ROW_LENGTH*NUM_ROWS)-1);
 begin
 
-    Resto_de_filas: process(clk)
+    Resto_de_filas: process(rst, clk)
     begin
-        if rising_edge(clk) then
-            if rst = '1' then
-                for k in 0 to (ROW_LENGTH * NUM_ROWS) - 1 loop
-                    Registros(k) <= (others => '0');
-                end loop;
-            elsif enable = '1' then
+        if rst = reset_polarity then
+            for k in 0 to (ROW_LENGTH * NUM_ROWS) - 1 loop
+                Registros(k) <= (others => '0');
+            end loop;        
+        elsif rising_edge(clk) then
+            if enable = '1' then
                 for i in 0 to NUM_ROWS-1 loop
                     -- Carga del primer registro de la fila i
                     Registros(i * ROW_LENGTH) <= Data_in(NUM_ROWS - 1 - i);

@@ -4,8 +4,9 @@ use work.constantes_pkg.all;
 
 entity Registros_Kernel is -- FDRE
     generic (
-        Data_length : integer := 8;
-        NUM_REGS    : integer := 9   -- número de registros del banco (índices 0 a NUM_REGS-1)
+        Data_length    : integer   := 8;
+        reset_polarity : std_logic := '1';
+        NUM_REGS       : integer   := 9   -- número de registros del banco (índices 0 a NUM_REGS-1)
     );
     Port (
         clk      : in  std_logic;
@@ -20,14 +21,14 @@ architecture Behavioral of Registros_Kernel is
     signal Registros : Data_array(0 to NUM_REGS-1);
     
 begin
-    process(clk)
+    process(rst, clk)
     begin
-        if rising_edge(clk) then
-            if rst = '1' then
-                for i in 0 to NUM_REGS-1 loop
-                    Registros(i) <= (others => '0');
-                end loop;
-            elsif enable = '1' then
+        if rst = reset_polarity then
+            for i in 0 to NUM_REGS-1 loop
+                Registros(i) <= (others => '0');
+            end loop;        
+        elsif rising_edge(clk) then
+            if enable = '1' then
                 Registros(0) <= Data_in;
                 for i in 1 to NUM_REGS-1 loop
                     Registros(i) <= Registros(i-1);

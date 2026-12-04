@@ -4,7 +4,7 @@ use work.constantes_pkg.all;
 
 entity Registros_Matriz_LUTs is -- SRLC32E
     generic(
-        Matriz_size : natural := 134;
+        Matriz_size : natural := 132;
         NUM_ROWS    : integer := 2;   -- número de filas de la matriz
         KERNEL_SIZE : natural := 3    -- tamaño del kernel; define el offset de profundidad (antes hardcodeado como "5")
     );
@@ -21,6 +21,7 @@ architecture Behavioral of Registros_Matriz_LUTs is
     signal Registros_LUTs : Data_matriz(0 to NUM_ROWS-1)(0 to Profundidad);
     attribute srl_style   : string;
     attribute srl_style of Registros_LUTs : signal is "srl";
+    
 begin
     process(clk)
     begin

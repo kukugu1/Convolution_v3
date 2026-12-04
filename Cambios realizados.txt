@@ -1,1 +1,3 @@
-- Se adaptó la arquitectura del Control_Bus_in para funcionar con kernel´s de 1x1, 2x2 y 3x3.
+- Se incluyó la señal de reset general asíncrona en la arquitectura de Test_Control_Bus_in. 
+- Se corrigieron los tiempos de Control_Bus_in.
+- Se pasó el Registro paralelo-serie de falling_edge a rising_edge y se hicieron los cambios pertinentes para adaptar la arquitectura a esos cambios. 
