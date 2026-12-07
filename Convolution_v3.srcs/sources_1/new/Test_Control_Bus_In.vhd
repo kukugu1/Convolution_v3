@@ -8,7 +8,7 @@ entity Test_Control_Bus_In is
         reset_polarity : std_logic := '1';
         Pad_value      : std_logic := '0'
     );
-    Port( 
+    Port(
         Data_in  : in std_logic_vector((Data_length*Bits)-1 downto 0); --1024 datos para 128 registros de 8 bits
         clk, rst, selector, AW_A    : in std_logic;
         Bus_valid_Size              : in std_logic_vector(2 downto 0);

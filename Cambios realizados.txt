@@ -1,3 +1,2 @@
-- Se incluyó la señal de reset general asíncrona en la arquitectura de Test_Control_Bus_in. 
-- Se corrigieron los tiempos de Control_Bus_in.
-- Se pasó el Registro paralelo-serie de falling_edge a rising_edge y se hicieron los cambios pertinentes para adaptar la arquitectura a esos cambios. 
+- Se validó la arquitectura de Control_Bus_in para diferentes valores de kernel y de padding.
+- Se comenzó a adaptar la arquitectura de Test_Valid_Data.

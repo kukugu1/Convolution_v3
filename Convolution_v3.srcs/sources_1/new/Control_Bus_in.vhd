@@ -36,10 +36,10 @@ architecture Behavioral of Control_Bus_in is
 --     Bus_valid_Size <= "100" -- Tamaño de imagen 128x128
 --     else           <= "100" -- Tamaño de imagen 128x128 (Valor invalido)
 
---     kernel <= "00" -- kernel 1x1
---     kernel <= "01" -- kernel 2x2
---     kernel <= "10" -- kernel 3x3
---     kernel <= "11" -- kernel 1x1 (Valor invalido) 
+--     kernel <= "00" -- kernel 1x1 (Valor invalido)
+--     kernel <= "01" -- kernel 1x1
+--     kernel <= "10" -- kernel 2x2
+--     kernel <= "11" -- kernel 3x3
 
 --     Padding <= "00" -- Padding de 0
 --     Padding <= "01" -- Padding de 1
@@ -52,8 +52,8 @@ begin
                     32 when Bus_valid_Size = "010" else 64 when Bus_valid_Size = "011" else
                     128 when Bus_valid_Size = "100" else 0;
                    
-    kernel_size  <= 1 when kernel = "00" else 2 when kernel = "01" else
-                    3 when kernel = "10" else 1;
+    kernel_size  <= 1 when kernel = "01" else 2 when kernel = "10" else
+                    3 when kernel = "11" else 1;
                                        
     padding_size <= 0 when Padding = "00" else 1 when Padding = "01" else
                     2 when Padding = "10" else 0;
@@ -252,7 +252,7 @@ begin
                         Est <= E19;
                         
                     when E19 =>
-                        if x = matriz_size + 5 then
+                        if x = matriz_size + 3 then
                             EN_1M <= '0';
                             x     <= 0;
                             y     <= y + 1;
@@ -300,7 +300,7 @@ begin
                         Est <= E25;
                         
                     when E25 =>
-                        if x = matriz_size + 5 then
+                        if x = matriz_size + 3 then
                             x       <= 0;
                             rst_RPS <= '1';
                             EN_1M   <= '0';
@@ -335,12 +335,12 @@ begin
                         Est <= E30;
                         
                     when E30 =>
-                        if x = matriz_size + 5 then 
+                        if x = matriz_size + 3 then
                             x     <= 0;
                             EN_1M <= '0';
                             y     <= y + 1;
                             Est   <= E31;
-                        else 
+                        else
                             x     <= x + 1;
                             Est   <= E30;
                         end if;
@@ -355,7 +355,7 @@ begin
                         end if;
                         
                     when E32 =>
-                        if 5 - kernel_size - y = 0 then
+                        if 3 - kernel_size - y = 0 then
                             y       <= 0;
                             rst_RPS <= '1';
                             rst_VD  <= '1';
@@ -375,7 +375,7 @@ begin
                         Est <= E34;
                     
                     when E34 =>
-                        if x = matriz_size + 5 then
+                        if x = matriz_size + 3 then
                             x     <= 0;
                             y     <= y + 1;
                             EN_1M <= '0';
@@ -386,7 +386,7 @@ begin
                         end if;
                         
                     when E35 =>
-                        if 5 - kernel_size - y = 0 then
+                        if 3 - kernel_size - y = 0 then
                             y       <= 0;
                             rst_RPS <= '1';
                             rst_VD  <= '1';
