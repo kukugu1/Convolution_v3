@@ -5,7 +5,7 @@ use work.constantes_pkg.all;
 
 entity AT_E1 is
     generic(
-        NUM_REGS : integer := 27
+        NUM_REGS : integer := 9
     );
     Port (
         clk                                : in std_logic;

@@ -1,0 +1,123 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity Control_Bus_out is
+    Port ( 
+        clk, VALID_OUT, AR_B    : in std_logic;
+        Padding, kernel, Stride : in std_logic_vector(1 downto 0);
+        Bus_valid_Size          : in std_logic_vector(2 downto 0);
+        RST, CAP, EN_2, CR_B    : out std_logic;
+        WAIT_0                  : buffer std_logic
+    );
+end Control_Bus_out;
+
+architecture Behavioral of Control_Bus_out is
+signal imagen_size, kernel_size, Padding_size, Stride_size : integer;
+type estados is(ini,E1,E2,E3,E4,E5);
+signal Est  : estados;
+signal x : integer := 0;
+--     Bus_valid_Size <= "000" -- Tamaño de imagen 8x8
+--     Bus_valid_Size <= "001" -- Tamaño de imagen 16x16
+--     Bus_valid_Size <= "010" -- Tamaño de imagen 32x32
+--     Bus_valid_Size <= "011" -- Tamaño de imagen 64x64
+--     Bus_valid_Size <= "100" -- Tamaño de imagen 128x128
+--     else           <= "100" -- Tamaño de imagen 128x128 (Valor invalido)
+
+--     kernel <= "00" -- kernel XxX (Valor invalido)
+--     kernel <= "01" -- kernel 1x1
+--     kernel <= "10" -- kernel 2x2
+--     kernel <= "11" -- kernel 3x3
+
+--     Padding <= "00" -- Padding de 0
+--     Padding <= "01" -- Padding de 1
+--     Padding <= "10" -- Padding de 2
+--     Padding <= "11" -- Padding de 0 (Valor invalido)
+
+--     Stride <= "00" -- Stride de 1 (Valor invalido)
+--     Stride <= "01" -- Stride de 1
+--     Stride <= "10" -- Stride de 2
+--     Stride <= "11" -- Stride de 3
+
+begin
+    imagen_size  <= 8 when Bus_valid_Size = "000" else 16 when Bus_valid_Size = "001" else
+                    32 when Bus_valid_Size = "010" else 64 when Bus_valid_Size = "011" else
+                    128 when Bus_valid_Size = "100" else 128;
+                   
+    kernel_size  <= 1 when kernel = "01" else 2 when kernel = "10" else
+                    3 when kernel = "11" else 1;
+    
+    Padding_size <= 0 when Padding = "00" else 1 when Padding = "01" else
+                    2 when Padding = "10" else 0;
+                    
+    Stride_size  <= 2 when Stride = "10" else 3 when Stride = "11" else
+                    1;
+                    
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            case Est is
+                when ini =>
+                    if VALID_OUT = '1' then
+                        RST    <= '0';
+                        CAP    <= '1';
+                        x      <= 0;
+                        Est    <= E1;
+                    else
+                        RST    <= '1';
+                        CAP    <= '0';
+                        EN_2   <= '0';
+                        CR_B   <= '0';
+                        WAIT_0 <= '0';
+                        Est    <= ini;
+                    end if;        
+                            
+                when E1 =>
+                    CAP  <= '1';
+                    EN_2 <= '1';
+                    Est  <= E2;
+                                 
+                when E2 =>
+                    x    <= x + 1;
+                    Est  <= E3;
+                    
+                when E3 =>
+                    if x = imagen_size - kernel_size + 2*Padding_size then
+                        CAP    <= '0';
+                        EN_2   <= '0';
+                        WAIT_0 <= '1';
+                        Est    <= E4;
+                    else
+                        x      <= x + 1;
+                        Est    <= E3;
+                    end if;
+                    
+                when E4 =>
+                    CR_B <= '1';
+                    Est  <= E5;
+                                        
+                when E5 =>
+                    if AR_B = '1' then
+                        RST    <= '1';
+                        CAP    <= '0';
+                        EN_2   <= '0';
+                        CR_B   <= '0';
+                        WAIT_0 <= '0';
+                        Est    <= ini;
+                    else
+                        CR_B   <= '1';
+                        Est    <= E5;
+                    end if;
+                                    
+                when others => 
+                    RST    <= '1';
+                    CAP    <= '0';
+                    EN_2   <= '0';
+                    CR_B   <= '0';
+                    WAIT_0 <= '0';
+                    
+            end case;
+        end if;
+    end process;        
+
+end Behavioral;

@@ -5,7 +5,7 @@ use IEEE.numeric_std.ALL;
 entity Valid_Data is
     generic(
         DELAY_AdderTree_Enable : integer := 1;
-        DELAY_VALID_OUT        : integer := 8
+        DELAY_VALID_OUT        : integer := 6
     );
     Port (
         clk, rst, enable            : in std_logic;
@@ -33,7 +33,7 @@ architecture Behavioral of Valid_Data is
 --     Bus_valid_Size <= "100" -- Tamaño de imagen 128x128
 --     else           <= "100" -- Tamaño de imagen 128x128 (Valor invalido)
 
---     kernel <= "00" -- kernel 1x1 (Valor invalido)
+--     kernel <= "00" -- kernel XxX (Valor invalido)
 --     kernel <= "01" -- kernel 1x1
 --     kernel <= "10" -- kernel 2x2
 --     kernel <= "11" -- kernel 3x3
@@ -94,7 +94,7 @@ begin
                         elsif Stride = "11" then
                             SR_Capture <= '0';
                             x          <= x + 1;
-                            Est        <= E19;
+                            Est        <= E21;
                         else
                             SR_Capture <= '0';
                             x          <= 0;
@@ -106,7 +106,7 @@ begin
                         -- ************ Stride 1 ************ 
                         
                     when E1 =>
-                        if x = 134 * 4 + 4 - padding_size then
+                        if x = 131 * 2 + 5 - padding_size then
                             x          <= 0;
                             Est        <= E2;
                         else
@@ -133,7 +133,7 @@ begin
                         end if;
                                         
                     when E4 =>
-                        if c = 134 - 1 then
+                        if c = 132 - 1 then
                             c          <= 0;
                             y          <= y + 1;
                             Est        <= E5;
@@ -169,21 +169,13 @@ begin
                         end if;
                     
                     when E7 =>
-                        if c = 129 - 1 - padding_size then
-                            SR_Capture <= '0';
-                            x          <= 0;
-                            c          <= 0;
-                            y          <= 0;
-                            Est        <= ini;
-                        else
-                            c          <= c + 1;
-                            Est        <= E7;
-                        end if;
+                        c   <= c + 1;
+                        Est <= E7;
                         
                         -- ************ Stride 2 ************ 
                     
                     when E8 =>
-                        if x = 134 * 4 + 4 - padding_size then
+                        if x = 131 * 2 + 5 - padding_size then
                             x   <= 0;
                             Est <= E9;
                         else
@@ -215,7 +207,7 @@ begin
                         end if;   
                                          
                     when E12 =>
-                        if c = 134 - 1 then
+                        if c = 132 - 1 then
                             x   <= x + 1;
                             Est <= E13;
                         else
@@ -225,7 +217,7 @@ begin
                         end if;
                                             
                     when E13 =>
-                        if x = 134 then
+                        if x = 132 then
                             x   <= 0;
                             c   <= 0;
                             y   <= y + 1;
@@ -287,28 +279,13 @@ begin
                         end if;
                         
                     when E19 =>
-                        if x = 129 + padding_size then
-                            SR_Capture <= '0';
-                            x          <= 0;
-                            c          <= 0;
-                            y          <= 0;
-                            Est        <= ini;
-                        else
-                            x          <= x + 1;
-                            Est        <= E19;
-                        end if;
+                        x   <= x + 1;
+                        Est <= E19;
                         
                     when E20 =>
-                        if c = 129 - padding_size then
-                            SR_Capture <= '0';
-                            x          <= 0;
-                            c          <= 0;
-                            y          <= 0;
-                            Est        <= ini;
-                        else
-                            x          <= 0;
-                            Est        <= E20;
-                        end if;
+                        x   <= 0;
+                        c   <= c + 1;
+                        Est <= E20;
                         
 --                  ************ Stride 3 ************
                     
@@ -411,6 +388,10 @@ begin
                             
                     when others =>
                         SR_Capture <= '0';
+                        x          <= 0;
+                        c          <= 0;
+                        y          <= 0;
+                        Est        <= ini;                        
                 end case;
             end if;
         end if;

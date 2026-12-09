@@ -6,9 +6,8 @@ use work.constantes_pkg.all;
 entity AT_E3 is
     Port (
         clk : in std_logic;
-        s1  : in Vector_Array(0 to 11)(16 downto 0);
---        k1x1      : buffer Matrix_Array(0 to 3, 0 to 5)(15 downto 0);
-        s2  : out Vector_Array(0 to 5)(17 downto 0)
+        s1  : in  Vector_Array(0 to 3)(16 downto 0);
+        s2  : out Vector_Array(0 to 1)(17 downto 0)
     );
 end AT_E3;
 
@@ -18,11 +17,7 @@ begin
     process(clk)
     begin
         if rising_edge(clk) then
---            k1x1(0,1) <= k1x1(0,0);
---            k1x1(1,1) <= k1x1(1,0);
---            k1x1(2,1) <= k1x1(2,0);
---            k1x1(3,1) <= k1x1(3,0);
-            for i in 0 to 5 loop
+            for i in 0 to 1 loop
                 s2(i) <= std_logic_vector(
                     resize(signed(s1(PAR_ALTO_2(i))), 18) +
                     resize(signed(s1(PAR_BAJO_2(i))), 18)

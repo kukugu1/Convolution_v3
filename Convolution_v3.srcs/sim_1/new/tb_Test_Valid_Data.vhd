@@ -23,7 +23,7 @@ architecture behavior of tb_Test_Valid_Data is
     -- Señales de salida
     signal CW_A                   : std_logic;
     signal VALID_OUT              : std_logic;
-    signal Salida_Mask_Adder_Tree : std_logic_vector(21 downto 0);
+    signal Salida_Mask_Adder_Tree : std_logic_vector(19 downto 0);
 
     -- Definición del periodo de reloj
     constant clk_period : time := 10 ns;
@@ -59,7 +59,7 @@ begin
 
     stim_proc: process
     begin
-        -- De cinco a 1
+        -- De cinco a uno
 --        for i in 0 to 127 loop
 --            Data_in((1023 - (i*8)) downto (1016 - (i*8))) <= std_logic_vector(to_unsigned((i mod 5) + 1, 8));
 --        end loop;
@@ -70,9 +70,9 @@ begin
         end loop;
         
         Bus_valid_Size <= "100"; --128x128
-        Padding <= "10"; -- Padding de cero
-        kernel <= "11"; -- kernel de 3x3
-        Stride <= "10"; -- Stride de 2
+        Padding <= "00"; -- Padding de cero
+        kernel  <= "11"; -- kernel de 3x3
+        Stride  <= "10"; -- Stride de 2
         
         --Se llena el kernel
         wait for 3*clk_period;

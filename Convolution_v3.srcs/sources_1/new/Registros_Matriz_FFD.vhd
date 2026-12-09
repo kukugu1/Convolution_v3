@@ -10,7 +10,7 @@ entity Registros_Matriz_FFD is -- FDRE
     );
     port(
         clk      : in  std_logic;
-        rst      : in  std_logic;                              -- reset síncrono, activo en alto
+        rst      : in  std_logic;
         enable   : in  std_logic;                              -- habilita el desplazamiento del banco
         Data_in  : in  Data_array(0 to NUM_ROWS-1);
         Data_out : out Data_array(0 to (ROW_LENGTH*NUM_ROWS)-1)

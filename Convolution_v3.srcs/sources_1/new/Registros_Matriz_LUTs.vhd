@@ -4,12 +4,14 @@ use work.constantes_pkg.all;
 
 entity Registros_Matriz_LUTs is -- SRLC32E
     generic(
-        Matriz_size : natural := 132;
-        NUM_ROWS    : integer := 2;   -- número de filas de la matriz
-        KERNEL_SIZE : natural := 3    -- tamaño del kernel; define el offset de profundidad (antes hardcodeado como "5")
+        reset_polarity : std_logic := '1';
+        Matriz_size    : natural   := 132;
+        NUM_ROWS       : integer   := 2;   -- número de filas de la matriz
+        KERNEL_SIZE    : natural   := 3
     );
     port(
         clk      : in  std_logic;
+        rst      : in  std_logic;
         enable   : in  std_logic;     -- Sin rst porque SRLC32E no tiene señal rst. 
         Data_in  : in  Data_array(0 to NUM_ROWS-1);
         Data_out : out Data_array(0 to NUM_ROWS-1)

@@ -1,2 +1,2 @@
-- Se validó la arquitectura de Control_Bus_in para diferentes valores de kernel y de padding.
-- Se comenzó a adaptar la arquitectura de Test_Valid_Data.
+- Se terminó de adaptar la arquitectura del Test_Valid_Data.
+- Se adaptó la arquitectura de la convolución 2D completa a valores de kernel de 1x1, 2x2 y 3x3. Sin embargo, no se validó el comportamiento de la máquina de estado Valid_Data.

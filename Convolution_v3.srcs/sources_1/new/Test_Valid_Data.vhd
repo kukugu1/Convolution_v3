@@ -14,7 +14,7 @@ entity Test_Valid_Data is
         Bus_valid_Size           : in std_logic_vector(2 downto 0);
         Padding, kernel, Stride  : in std_logic_vector(1 downto 0);
         CW_A, VALID_OUT          : out std_logic;
-        Salida_Mask_Adder_Tree   : out std_logic_vector(21 downto 0)
+        Salida_Mask_Adder_Tree   : out std_logic_vector(19 downto 0)
     );
 end Test_Valid_Data;
 
@@ -24,10 +24,9 @@ signal rst_RPS, rst_VD, CAP_RPS, SEL : std_logic;
 signal Data_out_RPS                  : std_logic_vector(7 downto 0) := x"00";
 signal kernel_in, matriz_in          : std_logic_vector(7 downto 0) := x"00";
 signal AdderTree_Enable, SR_Capture  : std_logic;
-signal Registros_kernel              : Data_array(0 to 8);
-signal Registros_matriz              : Data_array(0 to 8);
+signal Registros_kernel, Registros_matriz           : Data_array(0 to 8);
 signal Registros_Kernel_Mask, Registros_Matriz_Mask : Data_array(0 to 8);
-signal Data_out_5x5, Data_out_4x4, Data_out_3x3, Data_out_2x2 : Vector_Array(0 to 0)(21 downto 0);
+signal Data_out_3x3, Data_out_2x2, Data_out_1x1     : Vector_Array(0 to 0)(19 downto 0);
 
 begin
 
@@ -79,10 +78,10 @@ begin
         Data_length => 8
     )
     port map(
-        sel      => SEL,
-        entrada  => Data_out_RPS,
-        salida_1 => matriz_in,
-        salida_0 => kernel_in
+        sel         => SEL,
+        entrada     => Data_out_RPS,
+        salida_1    => matriz_in,
+        salida_0    => kernel_in
     );
 
     Kernel_Registers : entity work.Registros_kernel -- FDRE
@@ -107,21 +106,21 @@ begin
         KERNEL_SIZE    => 3
     )
     port map(
-        clk      => clk,
-        rst      => rst,
-        enable   => EN_1M,
-        Data_in  => matriz_in,
-        Data_out => Registros_matriz
+        clk            => clk,
+        rst            => rst,
+        enable         => EN_1M,
+        Data_in        => matriz_in,
+        Data_out       => Registros_matriz
     );
     
     VD : entity work.Valid_Data
     generic map(
         DELAY_AdderTree_Enable => 1,
-        DELAY_VALID_OUT        => 8
+        DELAY_VALID_OUT        => 6
     )
     port map(
         clk              => clk,
-        rst              => rst_VD,
+        rst              => rst_VD OR rst,
         enable           => EN_1M,
         Bus_valid_Size   => Bus_valid_Size,
         kernel           => kernel,
@@ -165,19 +164,17 @@ begin
         load           => AdderTree_Enable,
         Data_in_kernel => Registros_Kernel_Mask,
         Data_in_matriz => Registros_Matriz_Mask,
-        Data_out_5x5   => Data_out_5x5,
-        Data_out_4x4   => Data_out_4x4,
         Data_out_3x3   => Data_out_3x3,
-        Data_out_2x2   => Data_out_2x2
+        Data_out_2x2   => Data_out_2x2,
+        Data_out_1x1   => Data_out_1x1
     );
     
     Adder_Tree_Mask : entity work.Mask_Adder_tree
     port map(
         Tamano_kernel => kernel,
-        Data_out_5x5  => Data_out_5x5,
-        Data_out_4x4  => Data_out_4x4,
         Data_out_3x3  => Data_out_3x3,
         Data_out_2x2  => Data_out_2x2,
+        Data_out_1x1  => Data_out_1x1,
         Data_out      => Salida_Mask_Adder_Tree
     );
 

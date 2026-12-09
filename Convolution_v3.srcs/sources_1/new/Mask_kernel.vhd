@@ -18,7 +18,7 @@ architecture Behavioral of Mask_kernel is
 --    Tamaño_kernel <= "11" --kernel 3x3
 --    Tamaño_kernel <= "10" --kernel 2x2
 --    Tamaño_kernel <= "01" --kernel 1x1
---    Tamaño_kernel <= "00" --kernel 1x1 (Valor invalido)
+--    Tamaño_kernel <= "00" --kernel XxX (Valor invalido)
 
 signal Registros : Data_array(0 to NUM_REGS-1); 
 signal clk_load  : std_logic;
@@ -39,39 +39,28 @@ begin
         case Tamano_kernel is
             -- KERNEL 3x3
             when "11" =>
-                for i in 10 to 26 loop
+                for i in 0 to NUM_REGS-1 loop
                     Data_out(i) <= Registros(i);
-                end loop; 
-                Data_out(9) <= (others => '0');
-                for i in 1 to 8 loop
-                    Data_out(i) <= Registros(i+1);
                 end loop;
-                Data_out(0) <= (others => '0');
                 
             -- KERNEL 2x2    
             when "10" =>
-                for i in 19 to 26 loop
+                for i in 5 to 8 loop
                     Data_out(i) <= Registros(i);
                 end loop;
-                Data_out(18) <= (others => '0');
-                for i in 10 to 17 loop
-                    Data_out(i) <= Registros(i+1);
-                end loop;
-                for i in 0 to 9 loop
+                for i in 0 to 4 loop
                     Data_out(i) <= (others => '0');
                 end loop;
             
             -- KERNEL 1x1    
             when "01" =>
-                for i in 18 to 26 loop
-                    Data_out(i) <= Registros(i);
-                end loop;    
-                for i in 0 to 17 loop
+                Data_out(8) <= Registros(8);
+                for i in 0 to 7 loop
                     Data_out(i) <= (others => '0');
-                end loop;                                                 
+                end loop;
                                          
             when others => 
-                for i in 0 to 26 loop
+                for i in 0 to NUM_REGS-1 loop
                     Data_out(i) <= (others => '0');
                 end loop;
         end case;
