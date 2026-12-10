@@ -6,7 +6,6 @@ entity Convolution is
     generic(
         Data_length    : integer := 128;
         Bias_length    : integer := 8;
-        reset_polarity : std_logic := '1';
         Pad_value      : std_logic := '0'
     );
     Port( 
@@ -43,7 +42,7 @@ begin
     CBI : entity work.Control_Bus_in
     generic map(
         Register_kernel_size => 9,
-        reset_polarity       => reset_polarity,
+        reset_polarity       => '1',
         matriz_size          => 128
     )
     port map(
@@ -67,7 +66,7 @@ begin
     Parallel_Serial_Register : entity work.Registro_paralelo_serie
     generic map(
         Data_length    => Data_length,
-        reset_polarity => reset_polarity,
+        reset_polarity => '1',
         Pad_words      => 2,
         kernel_plus    => 0,
         Pad_value      => Pad_value
@@ -95,7 +94,7 @@ begin
     Kernel_Registers : entity work.Registros_kernel -- FDRE
     generic map(
         Data_length    => 8,
-        reset_polarity => reset_polarity,
+        reset_polarity => '1',
         NUM_REGS       => 9
     )    
     port map(
@@ -109,7 +108,7 @@ begin
     Matrix_Registers : entity work.Registros_Matriz -- FDRE y SRLC32E
     generic map(
         Data_length    => 8,
-        reset_polarity => reset_polarity,
+        reset_polarity => '1',
         Matriz_size    => 132,
         KERNEL_SIZE    => 3
     )
@@ -218,7 +217,7 @@ begin
     generic map(
         DATA_WIDTH     => 32,
         TOTAL_WIDTH    => 32*132,
-        reset_polarity => reset_polarity
+        reset_polarity => '1'
     )
     port map(
         clk            => clk,
