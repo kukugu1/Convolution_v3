@@ -7,7 +7,8 @@ entity Registros_Matriz_LUTs is -- SRLC32E
         reset_polarity : std_logic := '1';
         Matriz_size    : natural   := 132;
         NUM_ROWS       : integer   := 2;   -- número de filas de la matriz
-        KERNEL_SIZE    : natural   := 3
+        KERNEL_SIZE    : natural   := 3;
+        kernel_plus    : integer   := 2
     );
     port(
         clk      : in  std_logic;
@@ -19,7 +20,7 @@ entity Registros_Matriz_LUTs is -- SRLC32E
 end Registros_Matriz_LUTs;
 
 architecture Behavioral of Registros_Matriz_LUTs is
-    constant Profundidad  : natural := Matriz_size - KERNEL_SIZE - 1;
+    constant Profundidad  : natural := Matriz_size - KERNEL_SIZE + kernel_plus - 1;
     signal Registros_LUTs : Data_matriz(0 to NUM_ROWS-1)(0 to Profundidad);
     attribute srl_style   : string;
     attribute srl_style of Registros_LUTs : signal is "srl";

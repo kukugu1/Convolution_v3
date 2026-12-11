@@ -1,12 +1,10 @@
-TODOS LOS COMANDOS DEBEN EJECUTARSE EN LA DIRECCIÓN DE LA CARPETA DEL REPOSITORIO, EN ESTE CASO:
-CASA -> D:\VivadoProjects\Convolution_v2
-COMPU IZQUIERDA -> .\Documents\Convolucion\ProyectosVivado\Convolution_v2\
+TODOS LOS COMANDOS DEBEN EJECUTARSE EN LA DIRECCIÓN DE LA CARPETA DEL REPOSITORIO:
+
+Comando para ver los cambios hechos en el repositorio (cambios en el almacenamiento local):
+git status
 
 Comando para recibir los cambios hechos en el repositorio:
 git pull
-
-Comando para ver los cambios hechos en el repositorio:
-git status
 
 Comando para preparar los cambios que hizo el usuario de forma LOCAL:
 git add .
@@ -25,6 +23,14 @@ git restore nombre-del-archivo
 
 Descartar todos los cambios locales:
 git restore .
+
+Comandos para vincular los archivos locales con el repositorio de GitHub:
+git init
+git add .
+git commit -m "Primer commit"
+git remote add origin https://github.com/TU_USUARIO/TU_NUEVO_REPOSITORIO.git
+git branch -M main
+git push -u origin main
 
 Comando para descargar (clonar) un repositorio en línea de GitHub:
 git clone https://github.com/USUARIO/NOMBRE_DEL_REPOSITORIO.git

@@ -13,15 +13,15 @@ entity Registro_paralelo_serie is
     Port (
         clk, enable, rst : in std_logic;
         load             : in std_logic;
-        Data_in          : in std_logic_vector((Data_length*Bits)-1 downto 0);
+        Data_in          : in std_logic_vector((Data_length*Data_size)-1 downto 0);
         Data_out         : out std_logic_vector(7 downto 0)
     );
 end Registro_paralelo_serie;
 
 architecture Behavioral of Registro_paralelo_serie is
-    constant TOTAL_BITS         : integer := (Data_length + 2*Pad_words + kernel_plus) * Bits;
-    constant ZERO_PAD_ini       : std_logic_vector((Pad_words*Bits)-1 downto 0) := (others => Pad_value);
-    constant ZERO_PAD_fin       : std_logic_vector(((Pad_words+kernel_plus)*Bits)-1 downto 0) := (others => Pad_value);    
+    constant TOTAL_BITS         : integer := (Data_length + 2*Pad_words + kernel_plus) * Data_size;
+    constant ZERO_PAD_ini       : std_logic_vector((Pad_words*Data_size)-1 downto 0) := (others => Pad_value);
+    constant ZERO_PAD_fin       : std_logic_vector(((Pad_words+kernel_plus)*Data_size)-1 downto 0) := (others => Pad_value);    
     signal Registro_corrimiento : std_logic_vector(TOTAL_BITS-1 downto 0);
     
 begin

@@ -2,8 +2,18 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
 package constantes_pkg is
-    constant Bits  : integer := 8;
-    constant zeros : std_logic_vector(7 downto 0) := (others => '0');
+    constant matriz_size        : integer := 128;
+    constant Data_out_size      : integer := 32;
+    constant Data_size          : integer := 8;
+    constant bias_size          : integer := 8;
+    constant Max_kernel_size    : integer := 3;
+    constant Max_padd_size      : integer := 2;
+    constant kernel_plus_c      : integer := 2;
+    constant Max_size_AT_output : integer := 20;
+    constant reset_polarity     : std_logic := '1';
+    constant pad_value          : std_logic := '0';
+    constant zeros              : std_logic_vector(Data_size-1 downto 0) := (others => '0');
+    constant num_etapas_en_el_AT: integer := 5; 
 
     type Data_array   is array (natural range <>) of std_logic_vector(7 downto 0);
     type Data_matriz  is array (natural range <>) of Data_array;

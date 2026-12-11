@@ -6,7 +6,8 @@ entity Control_Bus_in is
     generic(
         Register_kernel_size : integer   := 9;
         reset_polarity       : std_logic := '1';
-        matriz_size          : integer   := 128
+        matriz_size          : integer   := 128;
+        kernel_plus          : integer   := 2
     );
     port(
         clk, rst, selector  : in std_logic;
@@ -174,7 +175,7 @@ begin
                         Est   <= E11;
                                  
                     when E11 =>
-                        if x = matriz_size + 3 then
+                        if x = matriz_size + kernel_plus + 3 then
                             rst_RPS <= '1';
                             EN_1M   <= '0';
                             x       <= 0;
@@ -220,7 +221,7 @@ begin
                         Est <= E16;
                         
                     when E16 =>
-                        if x = matriz_size + 3 then
+                        if x = matriz_size + kernel_plus + 3 then
                             EN_1M <= '0';
                             x     <= 0;
                             y     <= y + 1;
@@ -252,7 +253,7 @@ begin
                         Est <= E19;
                         
                     when E19 =>
-                        if x = matriz_size + 3 then
+                        if x = matriz_size + kernel_plus + 3 then
                             EN_1M <= '0';
                             x     <= 0;
                             y     <= y + 1;
@@ -300,7 +301,7 @@ begin
                         Est <= E25;
                         
                     when E25 =>
-                        if x = matriz_size + 3 then
+                        if x = matriz_size + kernel_plus + 3 then
                             x       <= 0;
                             rst_RPS <= '1';
                             EN_1M   <= '0';
@@ -335,7 +336,7 @@ begin
                         Est <= E30;
                         
                     when E30 =>
-                        if x = matriz_size + 3 then
+                        if x = matriz_size + kernel_plus + 3 then
                             x     <= 0;
                             EN_1M <= '0';
                             y     <= y + 1;
@@ -375,7 +376,7 @@ begin
                         Est <= E34;
                     
                     when E34 =>
-                        if x = matriz_size + 3 then
+                        if x = matriz_size + kernel_plus + 3 then
                             x     <= 0;
                             y     <= y + 1;
                             EN_1M <= '0';

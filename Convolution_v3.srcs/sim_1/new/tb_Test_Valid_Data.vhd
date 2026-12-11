@@ -7,10 +7,9 @@ entity tb_Test_Valid_Data is
 end tb_Test_Valid_Data;
 
 architecture behavior of tb_Test_Valid_Data is
-    constant C_Data_length : integer := 128;
 
     -- Señales de entrada (Inicializadas en 0)
-    signal Data_in        : std_logic_vector((C_Data_length*Bits)-1 downto 0) := (others => '0');
+    signal Data_in        : std_logic_vector((matriz_size*Data_size)-1 downto 0) := (others => '0');
     signal clk            : std_logic := '0';
     signal selector       : std_logic := '0';
     signal AW_A           : std_logic := '0';
@@ -23,23 +22,20 @@ architecture behavior of tb_Test_Valid_Data is
     -- Señales de salida
     signal CW_A                   : std_logic;
     signal VALID_OUT              : std_logic;
-    signal Salida_Mask_Adder_Tree : std_logic_vector(19 downto 0);
+    signal Salida_Mask_Adder_Tree : std_logic_vector(Max_size_AT_output-1 downto 0);
 
     -- Definición del periodo de reloj
     constant clk_period : time := 10 ns;
 
 begin
 
-    uut: entity work.Test_Valid_Data 
-    generic map (
-        Data_length => C_Data_length
-    )
+    uut: entity work.Test_Valid_Data
     port map (
         Data_in                => Data_in,
         clk                    => clk,
         selector               => selector,
         AW_A                   => AW_A,
-        rst                    => rst,
+        reset                  => rst,
         Bus_valid_Size         => Bus_valid_Size,
         Padding                => Padding,
         kernel                 => kernel,

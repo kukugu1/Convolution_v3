@@ -3,30 +3,25 @@ use IEEE.STD_LOGIC_1164.ALL;
 use work.constantes_pkg.all;
 
 entity Test_Valid_Data is
-    generic(
-        Data_length    : integer   := 128;
-        reset_polarity : std_logic := '1';
-        Pad_value      : std_logic := '0'
-    );
     Port( 
-        Data_in  : in std_logic_vector((Data_length*Bits)-1 downto 0); --1024 datos para 128 registros de 8 bits
-        clk, rst, AW_A, selector : in std_logic;
-        Bus_valid_Size           : in std_logic_vector(2 downto 0);
-        Padding, kernel, Stride  : in std_logic_vector(1 downto 0);
-        CW_A, VALID_OUT          : out std_logic;
-        Salida_Mask_Adder_Tree   : out std_logic_vector(19 downto 0)
+        Data_in  : in std_logic_vector((matriz_size*Data_size)-1 downto 0); --1024 datos para 128 registros de 8 bits
+        clk, reset, AW_A, selector : in std_logic;
+        Bus_valid_Size             : in std_logic_vector(2 downto 0);
+        Padding, kernel, Stride    : in std_logic_vector(1 downto 0);
+        CW_A, VALID_OUT            : out std_logic;
+        Salida_Mask_Adder_Tree     : out std_logic_vector(Max_size_AT_output-1 downto 0)
     );
 end Test_Valid_Data;
 
 architecture Behavioral of Test_Valid_Data is
 signal EN_1, EN_1M, EN_1K            : std_logic;
 signal rst_RPS, rst_VD, CAP_RPS, SEL : std_logic;
-signal Data_out_RPS                  : std_logic_vector(7 downto 0) := x"00";
-signal kernel_in, matriz_in          : std_logic_vector(7 downto 0) := x"00";
+signal Data_out_RPS                  : std_logic_vector(Data_size-1 downto 0) := x"00";
+signal kernel_in, matriz_in          : std_logic_vector(Data_size-1 downto 0) := x"00";
 signal AdderTree_Enable, SR_Capture  : std_logic;
-signal Registros_kernel, Registros_matriz           : Data_array(0 to 8);
-signal Registros_Kernel_Mask, Registros_Matriz_Mask : Data_array(0 to 8);
-signal Data_out_3x3, Data_out_2x2, Data_out_1x1     : Vector_Array(0 to 0)(19 downto 0);
+signal Registros_kernel, Registros_matriz           : Data_array(0 to Max_kernel_size*Max_kernel_size-1);
+signal Registros_Kernel_Mask, Registros_Matriz_Mask : Data_array(0 to Max_kernel_size*Max_kernel_size-1);
+signal Data_out_3x3, Data_out_2x2, Data_out_1x1     : Vector_Array(0 to 0)(Max_size_AT_output-1 downto 0);
 
 begin
 
@@ -34,14 +29,15 @@ begin
     
     CBI : entity work.Control_Bus_in
     generic map(
-        Register_kernel_size => 9,
+        Register_kernel_size => Max_kernel_size*Max_kernel_size,
         reset_polarity       => reset_polarity,
-        matriz_size          => 128
+        matriz_size          => matriz_size,
+        kernel_plus          => kernel_plus_c
     )
     port map(
         clk            => clk,
         selector       => selector,
-        rst            => rst,        
+        rst            => reset,        
         AW_A           => AW_A,
         Not_WAIT       => '1',
         Bus_valid_Size => Bus_valid_Size,
@@ -58,24 +54,24 @@ begin
     
     Parallel_Serial_Register : entity work.Registro_paralelo_serie
     generic map(
-        Data_length    => Data_length,
+        Data_length    => matriz_size,
         reset_polarity => reset_polarity,
-        Pad_words      => 2,
-        kernel_plus    => 0,
+        Pad_words      => Max_padd_size,
+        kernel_plus    => kernel_plus_c,
         Pad_value      => Pad_value
     )
     port map(
         clk            => clk,
         enable         => EN_1,
         load           => CAP_RPS,
-        rst            => rst_RPS OR rst,
+        rst            => rst_RPS OR reset,
         Data_in        => Data_in,
         Data_out       => Data_out_RPS
     );
     
     Demux1 : entity work.Demux
     generic map(
-        Data_length => 8
+        Data_length => Data_size
     )
     port map(
         sel         => SEL,
@@ -86,13 +82,13 @@ begin
 
     Kernel_Registers : entity work.Registros_kernel -- FDRE
     generic map(
-        Data_length    => 8,
+        Data_length    => Data_size,
         reset_polarity => reset_polarity,
-        NUM_REGS       => 9
+        NUM_REGS       => Max_kernel_size*Max_kernel_size
     )    
     port map(
         clk            => clk,    
-        rst            => rst,
+        rst            => reset,
         enable         => EN_1K,
         Data_in        => kernel_in,
         Data_out       => Registros_kernel
@@ -100,14 +96,15 @@ begin
     
     Matrix_Registers : entity work.Registros_Matriz -- FDRE y SRLC32E
     generic map(
-        Data_length    => 8,
+        Data_length    => Data_size,
         reset_polarity => reset_polarity,
-        Matriz_size    => 132,
-        KERNEL_SIZE    => 3
+        Matriz_size    => matriz_size+2*Max_padd_size,
+        KERNEL_SIZE    => Max_kernel_size,
+        kernel_plus    => kernel_plus_c
     )
     port map(
         clk            => clk,
-        rst            => rst,
+        rst            => reset,
         enable         => EN_1M,
         Data_in        => matriz_in,
         Data_out       => Registros_matriz
@@ -116,11 +113,11 @@ begin
     VD : entity work.Valid_Data
     generic map(
         DELAY_AdderTree_Enable => 1,
-        DELAY_VALID_OUT        => 6
+        DELAY_VALID_OUT        => num_etapas_en_el_AT + 1
     )
     port map(
         clk              => clk,
-        rst              => rst_VD OR rst,
+        rst              => rst_VD OR reset,
         enable           => EN_1M,
         Bus_valid_Size   => Bus_valid_Size,
         kernel           => kernel,
@@ -133,7 +130,7 @@ begin
     
     Kernel_Mask : entity work.Mask_kernel
     generic map(
-        NUM_REGS => 9
+        NUM_REGS => Max_kernel_size*Max_kernel_size
     )
     port map(
         clk           => clk,
@@ -145,7 +142,7 @@ begin
     
     Matrix_Mask : entity work.Mask_Matriz
     generic map(
-        NUM_REGS => 9
+        NUM_REGS => Max_kernel_size*Max_kernel_size
     )
     port map(
         clk           => clk,
@@ -157,7 +154,7 @@ begin
     
     AdderTree : entity work.Adder_tree
     generic map(
-        NUM_REGS => 9
+        NUM_REGS => Max_kernel_size*Max_kernel_size
     )
     port map(
         clk            => clk,

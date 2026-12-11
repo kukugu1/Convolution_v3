@@ -6,8 +6,9 @@ entity Registros_Matriz is
     generic(
         Data_length    : integer   := 8;
         reset_polarity : std_logic := '1';    
-        Matriz_size    : natural   := 132;   
-        KERNEL_SIZE    : natural   := 3
+        Matriz_size    : natural   := 132;
+        KERNEL_SIZE    : natural   := 3;
+        kernel_plus    : integer   := 2
     );
     Port ( 
         clk      : in std_logic;    
@@ -46,7 +47,8 @@ begin
         reset_polarity => reset_polarity,
         Matriz_size    => Matriz_size,
         NUM_ROWS       => NUM_ROWS_LUT,
-        KERNEL_SIZE    => KERNEL_SIZE
+        KERNEL_SIZE    => KERNEL_SIZE,
+        kernel_plus    => kernel_plus
     )
     port map(
         clk            => clk,

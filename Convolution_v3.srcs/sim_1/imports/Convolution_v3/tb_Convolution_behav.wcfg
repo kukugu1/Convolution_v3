@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_Convolution_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="constantes_pkg" />
+            <top_module name="tb_Convolution" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="4,853.756 ns"></ZoomStartTime>
+      <ZoomEndTime time="5,047.249 ns"></ZoomEndTime>
+      <Cursor1Time time="4,885.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="236"></NameColumnWidth>
+      <ValueColumnWidth column_width="137"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="9" />
+   <wvobject fp_name="/tb_Convolution/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="group1490" type="group">
+      <obj_property name="label">DATA IN</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_Convolution/Data_in" type="array">
+         <obj_property name="ElementShortName">Data_in[1023:0]</obj_property>
+         <obj_property name="ObjectShortName">Data_in[1023:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/Bias" type="array">
+         <obj_property name="ElementShortName">Bias[7:0]</obj_property>
+         <obj_property name="ObjectShortName">Bias[7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/rst" type="logic">
+         <obj_property name="ElementShortName">rst</obj_property>
+         <obj_property name="ObjectShortName">rst</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/AW_A" type="logic">
+         <obj_property name="ElementShortName">AW_A</obj_property>
+         <obj_property name="ObjectShortName">AW_A</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/AR_B" type="logic">
+         <obj_property name="ElementShortName">AR_B</obj_property>
+         <obj_property name="ObjectShortName">AR_B</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/selector" type="logic">
+         <obj_property name="ElementShortName">selector</obj_property>
+         <obj_property name="ObjectShortName">selector</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/Bus_valid_Size" type="array">
+         <obj_property name="ElementShortName">Bus_valid_Size[2:0]</obj_property>
+         <obj_property name="ObjectShortName">Bus_valid_Size[2:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/Padding" type="array">
+         <obj_property name="ElementShortName">Padding[1:0]</obj_property>
+         <obj_property name="ObjectShortName">Padding[1:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/kernel" type="array">
+         <obj_property name="ElementShortName">kernel[1:0]</obj_property>
+         <obj_property name="ObjectShortName">kernel[1:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/Stride" type="array">
+         <obj_property name="ElementShortName">Stride[1:0]</obj_property>
+         <obj_property name="ObjectShortName">Stride[1:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1491" type="group">
+      <obj_property name="label">CONTROL BUS IN</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/Not_WAIT" type="logic">
+         <obj_property name="ElementShortName">Not_WAIT</obj_property>
+         <obj_property name="ObjectShortName">Not_WAIT</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/Est" type="other">
+         <obj_property name="ElementShortName">Est</obj_property>
+         <obj_property name="ObjectShortName">Est</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/CAP" type="logic">
+         <obj_property name="ElementShortName">CAP</obj_property>
+         <obj_property name="ObjectShortName">CAP</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/SEL" type="logic">
+         <obj_property name="ElementShortName">SEL</obj_property>
+         <obj_property name="ObjectShortName">SEL</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/EN_1K" type="logic">
+         <obj_property name="ElementShortName">EN_1K</obj_property>
+         <obj_property name="ObjectShortName">EN_1K</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/EN_1M" type="logic">
+         <obj_property name="ElementShortName">EN_1M</obj_property>
+         <obj_property name="ObjectShortName">EN_1M</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/x" type="other">
+         <obj_property name="ElementShortName">x</obj_property>
+         <obj_property name="ObjectShortName">x</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/y" type="other">
+         <obj_property name="ElementShortName">y</obj_property>
+         <obj_property name="ObjectShortName">y</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/CW_A" type="logic">
+         <obj_property name="ElementShortName">CW_A</obj_property>
+         <obj_property name="ObjectShortName">CW_A</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1610" type="group">
+      <obj_property name="label">VALID DATA</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_Convolution/uut/VD/rst" type="logic">
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="ElementShortName">rst</obj_property>
+         <obj_property name="ObjectShortName">rst</obj_property>
+         <obj_property name="label">rst_VD</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/EN_1M" type="logic">
+         <obj_property name="ElementShortName">EN_1M</obj_property>
+         <obj_property name="ObjectShortName">EN_1M</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/VD/Est" type="other">
+         <obj_property name="ElementShortName">Est</obj_property>
+         <obj_property name="ObjectShortName">Est</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/VD/SR_Capture" type="logic">
+         <obj_property name="ElementShortName">SR_Capture</obj_property>
+         <obj_property name="ObjectShortName">SR_Capture</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="group1614" type="group">
+         <obj_property name="label">CAPTURA DE DATOS</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject fp_name="/tb_Convolution/uut/VD/SR_Capture" type="logic">
+            <obj_property name="ElementShortName">SR_Capture</obj_property>
+            <obj_property name="ObjectShortName">SR_Capture</obj_property>
+            <obj_property name="CustomSignalColor">#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_Convolution/uut/VD/AdderTree_Enable" type="logic">
+            <obj_property name="ElementShortName">AdderTree_Enable</obj_property>
+            <obj_property name="ObjectShortName">AdderTree_Enable</obj_property>
+            <obj_property name="CustomSignalColor">#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_Convolution/uut/VD/VALID_OUT" type="logic">
+            <obj_property name="ElementShortName">VALID_OUT</obj_property>
+            <obj_property name="ObjectShortName">VALID_OUT</obj_property>
+            <obj_property name="CustomSignalColor">#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+         </wvobject>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/VD/x" type="other">
+         <obj_property name="ElementShortName">x</obj_property>
+         <obj_property name="ObjectShortName">x</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/VD/c" type="other">
+         <obj_property name="ElementShortName">c</obj_property>
+         <obj_property name="ObjectShortName">c</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/VD/y" type="other">
+         <obj_property name="ElementShortName">y</obj_property>
+         <obj_property name="ObjectShortName">y</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1728" type="group">
+      <obj_property name="label">SALIDA DE REGISTROS FFD</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_Convolution/uut/Kernel_Registers/Data_out" type="array">
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="ElementShortName">Data_out[0:8][7:0]</obj_property>
+         <obj_property name="ObjectShortName">Data_out[0:8][7:0]</obj_property>
+         <obj_property name="label">Data_kernel[0:8][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/Matrix_Registers/Data_out" type="array">
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="ElementShortName">Data_out[0:8][7:0]</obj_property>
+         <obj_property name="ObjectShortName">Data_out[0:8][7:0]</obj_property>
+         <obj_property name="label">Data_matriz[0:8][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1731" type="group">
+      <obj_property name="label">MASCARAS</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="group1732" type="group">
+         <obj_property name="label">KERNEL</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="isExpanded"></obj_property>
+         <wvobject fp_name="/tb_Convolution/uut/Kernel_Mask/Registros" type="array">
+            <obj_property name="ElementShortName">Registros[0:8][7:0]</obj_property>
+            <obj_property name="ObjectShortName">Registros[0:8][7:0]</obj_property>
+            <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_Convolution/uut/Kernel_Mask/Data_out" type="array">
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="ElementShortName">Data_out[0:8][7:0]</obj_property>
+            <obj_property name="ObjectShortName">Data_out[0:8][7:0]</obj_property>
+            <obj_property name="label">salida_mascara[0:8][7:0]</obj_property>
+            <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+      </wvobject>
+      <wvobject fp_name="group1733" type="group">
+         <obj_property name="label">MATRIZ</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="isExpanded"></obj_property>
+         <wvobject fp_name="/tb_Convolution/uut/Matrix_Mask/Registros" type="array">
+            <obj_property name="ElementShortName">Registros[0:8][7:0]</obj_property>
+            <obj_property name="ObjectShortName">Registros[0:8][7:0]</obj_property>
+            <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_Convolution/uut/Matrix_Mask/Data_out" type="array">
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="ElementShortName">Data_out[0:8][7:0]</obj_property>
+            <obj_property name="ObjectShortName">Data_out[0:8][7:0]</obj_property>
+            <obj_property name="label">salida_mascara[0:8][7:0]</obj_property>
+            <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1738" type="group">
+      <obj_property name="label">ADDER TREE y BaS</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_Convolution/uut/VD/AdderTree_Enable" type="logic">
+         <obj_property name="ElementShortName">AdderTree_Enable</obj_property>
+         <obj_property name="ObjectShortName">AdderTree_Enable</obj_property>
+         <obj_property name="CustomSignalColor">#A52A2A</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/AdderTree/Registros_kernel" type="array">
+         <obj_property name="ElementShortName">Registros_kernel[0:8][7:0]</obj_property>
+         <obj_property name="ObjectShortName">Registros_kernel[0:8][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A52A2A</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/AdderTree/Registros_matriz" type="array">
+         <obj_property name="ElementShortName">Registros_matriz[0:8][7:0]</obj_property>
+         <obj_property name="ObjectShortName">Registros_matriz[0:8][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A52A2A</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/AdderTree/P" type="array">
+         <obj_property name="ElementShortName">P[0:8][15:0]</obj_property>
+         <obj_property name="ObjectShortName">P[0:8][15:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A52A2A</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/Adder_Tree_Mask/Data_out" type="array">
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="ElementShortName">Data_out[19:0]</obj_property>
+         <obj_property name="ObjectShortName">Data_out[19:0]</obj_property>
+         <obj_property name="label">Mask_AT_out[19:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A52A2A</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/BaS/Data_out" type="array">
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="ElementShortName">Data_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">Data_out[31:0]</obj_property>
+         <obj_property name="label">BaS_out[31:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A52A2A</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1865" type="group">
+      <obj_property name="label">CONTROL BUS OUT</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_Convolution/uut/VD/VALID_OUT" type="logic">
+         <obj_property name="ElementShortName">VALID_OUT</obj_property>
+         <obj_property name="ObjectShortName">VALID_OUT</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBO/Est" type="other">
+         <obj_property name="ElementShortName">Est</obj_property>
+         <obj_property name="ObjectShortName">Est</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBO/WAIT_0" type="logic">
+         <obj_property name="ElementShortName">WAIT_0</obj_property>
+         <obj_property name="ObjectShortName">WAIT_0</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBO/RST" type="logic">
+         <obj_property name="ElementShortName">RST</obj_property>
+         <obj_property name="ObjectShortName">RST</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBO/CAP" type="logic">
+         <obj_property name="ElementShortName">CAP</obj_property>
+         <obj_property name="ObjectShortName">CAP</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBO/EN_2" type="logic">
+         <obj_property name="ElementShortName">EN_2</obj_property>
+         <obj_property name="ObjectShortName">EN_2</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/CR_B" type="logic">
+         <obj_property name="ElementShortName">CR_B</obj_property>
+         <obj_property name="ObjectShortName">CR_B</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/CBO/x" type="other">
+         <obj_property name="ElementShortName">x</obj_property>
+         <obj_property name="ObjectShortName">x</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1873" type="group">
+      <obj_property name="label">REGISTRO SERIE PARALELO</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_Convolution/uut/Serial_Parallel_Register/captured_data" type="array">
+         <obj_property name="ElementShortName">captured_data[31:0]</obj_property>
+         <obj_property name="ObjectShortName">captured_data[31:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A0A0A4</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/Serial_Parallel_Register/captured_data" type="array">
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="ElementShortName">captured_data[31:0]</obj_property>
+         <obj_property name="ObjectShortName">captured_data[31:0]</obj_property>
+         <obj_property name="label">captured_data_binario[31:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A0A0A4</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">HEXRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/uut/Serial_Parallel_Register/Registro_corrimiento" type="array">
+         <obj_property name="ElementShortName">Registro_corrimiento[4223:0]</obj_property>
+         <obj_property name="ObjectShortName">Registro_corrimiento[4223:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A0A0A4</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Convolution/data_out" type="array">
+         <obj_property name="ElementShortName">data_out[4223:0]</obj_property>
+         <obj_property name="ObjectShortName">data_out[4223:0]</obj_property>
+         <obj_property name="CustomSignalColor">#A0A0A4</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>

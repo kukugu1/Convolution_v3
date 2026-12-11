@@ -8,13 +8,8 @@ end tb_Test_Control_Bus_In;
 
 architecture behavior of tb_Test_Control_Bus_In is
 
-    -- Parámetros (Generics) mapeados a constantes para dimensionar señales
-    constant C_Data_length : integer := 128;
-    constant reset_polarity: std_logic := '1';
-    constant Pad_value     : std_logic := '0';
-
     -- Señales de entrada (Inicializadas en 0)
-    signal Data_in        : std_logic_vector((C_Data_length*Bits)-1 downto 0) := (others => '0');
+    signal Data_in        : std_logic_vector((matriz_size*Data_size)-1 downto 0) := (others => '0');
     signal clk            : std_logic := '0';
     signal rst            : std_logic := '0';
     signal selector       : std_logic := '0';
@@ -25,8 +20,8 @@ architecture behavior of tb_Test_Control_Bus_In is
 
     -- Señales de salida
     signal CW_A           : std_logic;
-    signal Data_out_k     : Data_array(0 to 8);
-    signal Data_out_m     : Data_array(0 to 8);
+    signal Data_out_k     : Data_array(0 to (Max_kernel_size*Max_kernel_size)-1);
+    signal Data_out_m     : Data_array(0 to (Max_kernel_size*Max_kernel_size)-1);
 
     -- Definición del periodo de reloj
     constant clk_period : time := 10 ns;
@@ -34,17 +29,12 @@ architecture behavior of tb_Test_Control_Bus_In is
 begin
 
     -- Instanciación del Unit Under Test (UUT)
-    uut: entity work.Test_Control_Bus_In 
-    generic map (
-        Data_length    => C_Data_length,
-        reset_polarity => reset_polarity,
-        Pad_value      => Pad_value
-    )
+    uut: entity work.Test_Control_Bus_In
     port map (
         clk            => clk,    
         Data_in        => Data_in,
         selector       => selector,
-        rst            => rst,
+        reset          => rst,
         AW_A           => AW_A,
         Bus_valid_Size => Bus_valid_Size,
         kernel         => kernel,
@@ -73,8 +63,8 @@ begin
             Data_in((1023 - (i*8)) downto (1016 - (i*8))) <= std_logic_vector(to_unsigned(i + 1, 8));
         end loop;
         Bus_valid_Size <= "100"; --128x128
-        kernel  <= "10"; -- kernel de 3x3
-        Padding <= "10"; -- Padding de cero
+        kernel         <= "11"; -- kernel de 3x3
+        Padding        <= "00"; -- Padding de cero
         
         --Se llena el kernel
         wait for 3*clk_period;
